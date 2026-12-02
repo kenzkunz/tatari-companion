@@ -6,7 +6,7 @@ const text=v=>typeof v==='string'?v:v?.en||v?.zh||'';
 const node=(tag,value,className)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(className)n.className=className;return n;};
 const picture=(src,alt='')=>{const n=node('img');n.src=src;n.alt=alt;n.loading='lazy';return n;};
 const energyValue=value=>{const n=node('span',undefined,'horde-energy-value');n.append(picture('/guide-assets/horde/energizer.png','Energizers'),node('span',fmt(value)));return n;};
-const data=await fetch('/guide-data/horde.json?v=horde179122').then(r=>{if(!r.ok)throw Error('Horde data unavailable');return r.json();});
+const data=await fetch('/guide-data/horde.json?v=guide-update1').then(r=>{if(!r.ok)throw Error('Horde data unavailable');return r.json();});
 const selectedWaves=()=>data.waves.filter(w=>w.difficulty===Number($('wave-difficulty').value));
 const enemyTag=e=>{const n=node('span',undefined,'horde-enemy-tag');n.append(picture(e.icon),node('span',e.name+(e.count>1?' ×'+e.count:'')));return n;};
 

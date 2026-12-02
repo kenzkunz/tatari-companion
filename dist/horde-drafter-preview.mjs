@@ -2,7 +2,7 @@ import {confirmDialog} from '/site-dialogs.mjs?v=1';
 import {rangeTiles,rangeProfile} from '/drafter-ranges.mjs';
 import {formationName} from '/formation-name.mjs';
 import {chipTargets,chipClaimedBy} from '/drafter-chips.mjs?v=season4';
-const hordePickerData=await (await fetch('/guide-data/horde.json?v=horde179122')).json();
+const hordePickerData=await (await fetch('/guide-data/horde.json?v=guide-update1')).json();
 const zoboCatalog=await (await fetch('/zobo-catalog.json?v=165921-2')).json();
 const zoboEntries=zoboCatalog.enemies.filter(z=>z.selectable!==false).sort((a,b)=>a.name.localeCompare(b.name));
 let pickerTab='tatari',zoboCandidate=null,zoboType='boss';

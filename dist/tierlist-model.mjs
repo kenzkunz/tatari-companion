@@ -1,4 +1,4 @@
-import {tierlistItems} from './tierlist-items.mjs?v=chip-art1';
+import {tierlistItems} from './tierlist-items.mjs?v=guide-update1';
 export {tierlistItems};
 import {appearances} from './tierlist-appearances.mjs?v=sharpup1';
 export {appearances};
