@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',asset=path=>new URL(path,import.meta.url).href;
 const state={goldrush:{},dunerush:{},islandGoldrush:{},clamTournament:{}},history=Object.fromEntries(Object.keys(state).map(k=>[k,[]]));let theme='sandy',day=1;let data,mode=new URLSearchParams(location.search).get('mode')==='dunerush'?'dunerush':'goldrush',brush=1,zoom=1,svg,selected=null,storage=true;const nodes=new Map(),viewport=$('map-viewport'),stage=$('map-stage');
 function mapKey(){return theme==='island'?(mode==='goldrush'?'islandGoldrush':'clamTournament'):mode;}
-const storageKey=key=>({'goldrush':'tatari-map:v2:sandy-maze','dunerush':'tatari-map:v2:lost-city-tournament','islandGoldrush':'tatari-map:v1:island-goldrush-default-homes','clamTournament':'tatari-map:v1:dunerush-clam-tournament'})[key];
+const storageKey=key=>({'goldrush':'tatari-map:v3:sandy-maze','dunerush':'tatari-map:v3:lost-city-tournament','islandGoldrush':'tatari-map:v1:island-goldrush-default-homes','clamTournament':'tatari-map:v1:dunerush-clam-tournament'})[key];
 const savedModes=new Set();try{for(const key of Object.keys(state)){const raw=localStorage.getItem(storageKey(key));if(raw!==null){const saved=JSON.parse(raw);if(saved&&typeof saved==='object'&&!Array.isArray(saved)){state[key]=saved;savedModes.add(key);}}}}catch{storage=false;}
 const make=(tag,attrs={})=>{const node=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));return node;};
 function map(){return data.maps[mapKey()];}
@@ -23,7 +23,7 @@ $('zoom-in').onclick=()=>setZoom(zoom+.5);$('zoom-out').onclick=()=>setZoom(zoom
 $('undo').onclick=()=>{const changes=history[mapKey()].pop();if(!changes)return;for(const [id,previous] of changes){if(previous)state[mapKey()][id]=previous;else delete state[mapKey()][id];color(map().tiles.find(t=>t.id===id));}persist();$('tile-status').textContent='Last change undone.';};
 $('clear-map').onclick=()=>{const changes=map().tiles.filter(t=>owner(t).id!==Number(map().defaultOwners?.[t.id]||0)).map(t=>[t.id,owner(t).id,Number(map().defaultOwners?.[t.id]||0)]);if(!changes.length)return;history[mapKey()].push(changes);state[mapKey()]={...(map().defaultOwners||{})};for(const t of map().tiles)color(t);persist();$('tile-status').textContent='Map cleared. Default base colors restored. Use Undo to restore your markings.';};
 new ResizeObserver(()=>setZoom(zoom)).observe(viewport);
-try{const response=await fetch(new URL('./map-layout.json?v=mirage179122',import.meta.url));if(!response.ok)throw Error('Map unavailable');data=await response.json();for(const [key,m] of Object.entries(data.maps))if(!savedModes.has(key))state[key]={...(m.defaultOwners||{}),...state[key]};render();}catch{$('map-summary').textContent='The map could not load. Please reload the page.';$('save-status').textContent='';}
+try{const response=await fetch(new URL('./map-layout.json?v=desert2',import.meta.url));if(!response.ok)throw Error('Map unavailable');data=await response.json();for(const [key,m] of Object.entries(data.maps))if(!savedModes.has(key))state[key]={...(m.defaultOwners||{}),...state[key]};render();}catch{$('map-summary').textContent='The map could not load. Please reload the page.';$('save-status').textContent='';}
 
 $('map-theme').addEventListener('change',()=>{if(!data)return;theme=$('map-theme').value;render();});
 $('map-day').addEventListener('change',()=>{if(!data)return;day=Number($('map-day').value);render();});
