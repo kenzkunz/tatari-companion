@@ -10,6 +10,7 @@ export function assessQuest(quest,roster,levels,manual){const rule=quest.require
  else if(levels&&rule.kind==='element-badges'){current=levels[rule.element]||0;automatic=true}
  else if(levels&&rule.kind==='badges'){current=Object.values(levels).reduce((a,b)=>a+b,0);automatic=true}
  else if(rule.foodAlternative&&(roster.units[rule.foodAlternative.unit]?.food||0)>=rule.foodAlternative.minimum){current=target;automatic=true}
+ if(rule.evolutionAlternative&&roster.units[rule.evolutionAlternative.unit]?.owned&&roster.units[rule.evolutionAlternative.unit].tier>=rule.evolutionAlternative.minimum){current=target;automatic=true}
  if(!automatic)current=Math.max(0,Math.min(target,Number(manual)||0));
  return {...quest,current,target,done:current>=target,missing:Math.max(0,target-current),automatic,events:questEvents(quest)};
 }
