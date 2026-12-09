@@ -57,11 +57,3 @@ if (winterSetSelect) {
   winterSetSelect.addEventListener('change', selectWinterSet);
   selectWinterSet();
 }
-
-const traitSelect = document.querySelector('[data-trait-select]');
-if (traitSelect) {
-  const traitPanels = [...document.querySelectorAll('[data-trait-panel]')];
-  const selectTraitDifficulty = () => { for (const panel of traitPanels) panel.hidden = panel.dataset.traitPanel !== traitSelect.value; };
-  traitSelect.addEventListener('change', selectTraitDifficulty);
-  selectTraitDifficulty();
-}
