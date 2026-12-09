@@ -22,3 +22,28 @@ for (const img of document.querySelectorAll('img[data-still-src]')) {
   reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches; update(); });
   update();
 }
+
+const movingForms = [...document.querySelectorAll('img[data-motion-still]')];
+const motionButton = document.querySelector('[data-form-motion-toggle]');
+if (motionButton && movingForms.length) {
+  const originals = new Map(movingForms.map(img => [img, img.getAttribute('src')]));
+  let paused = reducedMotion.matches;
+  const renderMotion = () => {
+    for (const img of movingForms) img.src = paused ? img.dataset.motionStill : originals.get(img);
+    motionButton.textContent = paused ? 'Play moving previews' : 'Pause moving previews';
+    motionButton.setAttribute('aria-pressed', String(paused));
+  };
+  motionButton.addEventListener('click', () => { paused = !paused; renderMotion(); });
+  reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches; renderMotion(); });
+  renderMotion();
+}
+
+// Retain all difficulty comparisons without JavaScript; enhance to one selected view.
+const difficultyButtons = [...document.querySelectorAll('[data-difficulty]')];
+const scalingPanels = [...document.querySelectorAll('[data-scaling-panel]')];
+const selectDifficulty = value => {
+  for (const button of difficultyButtons) button.setAttribute('aria-pressed', String(button.dataset.difficulty === value));
+  for (const panel of scalingPanels) panel.hidden = panel.dataset.scalingPanel !== value;
+};
+for (const button of difficultyButtons) button.addEventListener('click', () => selectDifficulty(button.dataset.difficulty));
+if (difficultyButtons.length) selectDifficulty('1');
