@@ -47,3 +47,13 @@ const selectDifficulty = value => {
 };
 for (const button of difficultyButtons) button.addEventListener('click', () => selectDifficulty(button.dataset.difficulty));
 if (difficultyButtons.length) selectDifficulty('1');
+
+const winterSetSelect = document.querySelector('[data-winter-set-select]');
+const winterSetPanels = [...document.querySelectorAll('[data-winter-set]')];
+if (winterSetSelect) {
+  const selectWinterSet = () => {
+    for (const panel of winterSetPanels) panel.hidden = panel.dataset.winterSet !== winterSetSelect.value;
+  };
+  winterSetSelect.addEventListener('change', selectWinterSet);
+  selectWinterSet();
+}
